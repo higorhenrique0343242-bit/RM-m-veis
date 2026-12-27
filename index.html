@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -122,7 +123,7 @@ const products = [
 {name:"Rubi",category:"Cabeceiras",image:"WhatsApp Image 2026-12-27 at 05.01.22.jpeg",prices:[["0,90 m",229],["1,40 m",289],["1,60 m",309],["2,00 m",346]]},
 {name:"Sevilha",category:"Cabeceiras",image:"ultimo.jpeg",prices:[["0,90 m",245],["1,40 m",289],["1,60 m",304],["2,00 m",334]]},
 {name:"Suécia",category:"Cabeceiras",image:"WhatsApp Image 2026-12-27 at 05.06.24.jpeg",prices:[["0,90 m",245],["1,40 m",289],["1,60 m",304],["2,00 m",334]]},
-{name:"Talia",category:"Cabeceiras",image:WhatsApp Image 2026-12-27 at 05.08.05.jpeg",prices:[["0,90 m",195],["1,40 m",252],["1,60 m",268],["2,00 m",288]]},
+{name:"Talia",category:"Cabeceiras",image:"WhatsApp Image 2026-12-27 at 05.08.05.jpeg",prices:[["0,90 m",195],["1,40 m",252],["1,60 m",268],["2,00 m",288]]},
 {name:"Yasmin",category:"Cabeceiras",image:"WhatsApp Image 2026-12-27 at 05.09.46.jpeg",prices:[["0,90 m",290],["1,40 m",302],["1,60 m",314],["2,00 m",338]]},
 
 {name:"Recamier Grécia",category:"Recamiers",image:"image_648d8c8e.jpg",prices:[["0,90 m",282],["1,40 m",294],["1,60 m",306],["1,95 m",334]]},
@@ -134,7 +135,6 @@ const products = [
 {name:"Poltrona Zafira",category:"Poltronas",image:"image_da80db2a.jpg",prices:[["Único",326]]},
 {name:"Poltrona Damaris",category:"Poltronas",image:"poltrona-damaris.jpg",prices:[["Único",460]]},
 {name:"Poltrona Girassol",category:"Poltronas",image:"image_de9b2352.jpg",prices:[["Único",410]]},
-
 {name:"Poltrona Senior",category:"Poltronas",image:"poltrona-senior.jpg",prices:[["Único",460]]},
 
 {name:"Puff Viena",category:"Puffs",image:"image_a275c77c.jpg",prices:[["Único",144]]},
@@ -168,7 +168,7 @@ html+=`<article class="product">
 <h3>${p.name}</h3>
 <div class="price">${p.prices.length>1?"A partir de "+money(Math.min(...p.prices.map(x=>x[1]))):money(p.prices[0][1])}</div>
 <div><label for="size${p.id}">${p.prices.length>1?"Escolha o tamanho":"Preço"}</label>
-<select id="size${p.id}" onchange="updatePrice(${p.id})">${sizes}</select></div>
+<select id="size${p.id}">${sizes}</select></div>
 <div><label>Escolha a cor</label><div class="colors" id="colors${p.id}">
 ${colors.map((c,i)=>`<button class="color ${i===0?"selected":""}" onclick="selectColor(${p.id},'${c}',this)">${c}</button>`).join("")}
 </div></div>
@@ -178,8 +178,6 @@ if(index===list.length-1||list[index+1].category!==p.category)html+="</div>";
 });
 document.getElementById("catalog").innerHTML=html||'<div class="empty">Nenhum produto encontrado.</div>';
 }
-
-function updatePrice(id){}
 
 function selectColor(id,color,btn){
 document.querySelectorAll(`#colors${id} .color`).forEach(b=>b.classList.remove("selected"));
